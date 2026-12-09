@@ -12,6 +12,7 @@ Every add-on has a `manifest.json` at the root of its repository:
 {
     "addon": "farm_tools_x_alchemy",
     "display_name": "Farm Tools x Alchemy",
+    "description": "Lets farm tools be used in alchemy recipes.",
     "format_version": "0.0.2",
     "version": "0.1.0",
     "dependencies": {
@@ -25,6 +26,7 @@ Every add-on has a `manifest.json` at the root of its repository:
 | --- | --- | --- |
 | `addon` | yes | Unique id. Lowercase letters, digits and underscores, starting with a letter, up to 64 characters. |
 | `display_name` | yes | Name shown to players. |
+| `description` | no | Short description shown to players. |
 | `format_version` | yes | Version of this manifest format. Currently `0.0.2`. |
 | `version` | yes | Version of the add-on, as `MAJOR.MINOR.PATCH`. Pre-release and build parts like `-beta` aren't supported. |
 | `dependencies` | no | Other add-ons this one needs, by id. |
@@ -39,7 +41,7 @@ Unknown fields are rejected, so a typo like `dependecies` gets caught instead of
 
 ```toml
 [dependencies]
-pp_addon_manifest = { git = "https://github.com/Perhaps-Purloined/pp_addon_manifest", tag = "v0.1.0" }
+pp_addon_manifest = { git = "https://github.com/Perhaps-Purloined/pp_addon_manifest", tag = "v0.2.0" }
 ```
 
 ```rust

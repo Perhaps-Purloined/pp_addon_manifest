@@ -35,6 +35,9 @@ pub struct AddonManifest {
     pub addon: String,
     /// Name shown to players.
     pub display_name: String,
+    /// Short description shown to players.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
     /// Version of the manifest format. Must be [`FORMAT_VERSION`].
     pub format_version: String,
     /// Version of the add-on itself, in `MAJOR.MINOR.PATCH` form.
@@ -311,6 +314,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!(manifest.addon, "core");
+        assert_eq!(manifest.description, None);
         assert!(manifest.dependencies.is_empty());
         assert_eq!(manifest.parsed_version(), Some(Version::new(0, 1, 0)));
     }
@@ -336,6 +340,15 @@ mod tests {
             manifest.dependencies["alchemy"].git(),
             Some("https://github.com/owner/alchemy")
         );
+    }
+
+    #[test]
+    fn reads_an_optional_description() {
+        let manifest = manifest(
+            r#"{"addon": "a", "display_name": "A", "description": "Adds things.", "format_version": "0.0.2", "version": "1.0.0"}"#,
+        )
+        .unwrap();
+        assert_eq!(manifest.description.as_deref(), Some("Adds things."));
     }
 
     #[test]
