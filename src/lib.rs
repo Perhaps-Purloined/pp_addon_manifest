@@ -460,6 +460,10 @@ mod tests {
             "https://github.com/owner",
             "https://github.com/owner/repo/issues",
             "https://github.com/owner/repo?tab=readme",
+            "https://github.com/owner/..",
+            "https://github.com/owner/.",
+            "https://github.com/../repo",
+            "https://github.com/./repo",
         ] {
             assert!(!is_github_repository_url(url), "{url} should be rejected");
         }
