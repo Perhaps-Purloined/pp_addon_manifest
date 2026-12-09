@@ -198,6 +198,7 @@ fn is_github_repository_url(url: &str) -> bool {
     };
     let is_slug = |part: &str| {
         !part.is_empty()
+            && !matches!(part, "." | "..")
             && part
                 .chars()
                 .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
